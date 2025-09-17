@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from fastapi.middleware.sessions import SessionMiddleware
+#from fastapi.middleware.sessions import SessionMiddleware
 from pydantic import BaseModel
 from app.core.config import settings
 from app.core.database import engine, Base
@@ -20,8 +20,8 @@ load_dotenv()  # Load env vars
 app = FastAPI(title=settings.app_name)
 
 # Add middlewares
-app.add_middleware(SessionMiddleware, secret_key=settings.secret_key)
-app.add_middleware(TelegramWebAppMiddleware)
+#app.add_middleware(SessionMiddleware, secret_key=settings.secret_key)
+#app.add_middleware(TelegramWebAppMiddleware)
 
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 templates = Jinja2Templates(directory="app/templates")
