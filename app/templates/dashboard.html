@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="mb-6">
+    <h1 class="text-2xl font-semibold mb-2">Dashboard</h1>
+    <p class="text-slate-600">Обзор ваших счетов и портфелей</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <div class="bg-white rounded-xl border p-6">
+      <h2 class="text-lg font-semibold mb-4">Счета</h2>
+      {% if accounts %}
+        <div class="space-y-3">
+          {% for account in accounts %}
+            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
+              <div>
+                <div class="font-medium">{{ account.name }}</div>
+                <div class="text-sm text-slate-600">ID: {{ account.id }}</div>
+              </div>
+              <div class="text-right">
+                <div class="font-semibold">{{ "%.2f"|format(account.balance) }} ₽</div>
+                <div class="text-sm text-slate-600">Баланс</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-center py-8 text-slate-500">
+          <p>У вас пока нет счетов</p>
+          <a href="/accounts" class="text-indigo-600 hover:text-indigo-700">Создать счет</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="bg-white rounded-xl border p-6">
+      <h2 class="text-lg font-semibold mb-4">Портфели</h2>
+      {% if portfolios %}
+        <div class="space-y-3">
+          {% for portfolio in portfolios %}
+            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
+              <div>
+                <div class="font-medium">{{ portfolio.name }}</div>
+                {% if portfolio.description %}
+                  <div class="text-sm text-slate-600">{{ portfolio.description }}</div>
+                {% endif %}
+              </div>
+              <div class="text-right">
+                <div class="text-sm text-slate-600">ID: {{ portfolio.id }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-center py-8 text-slate-500">
+          <p>У вас пока нет портфелей</p>
+          <a href="/portfolios" class="text-indigo-600 hover:text-indigo-700">Создать портфель</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl border p-6">
+    <h2 class="text-lg font-semibold mb-4">Быстрые действия</h2>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <a href="/stocks" class="block p-4 border rounded-lg hover:bg-slate-50 text-center">
+        <div class="font-medium mb-1">Просмотр акций</div>
+        <div class="text-sm text-slate-600">Котировки MOEX</div>
+      </a>
+      <a href="/accounts" class="block p-4 border rounded-lg hover:bg-slate-50 text-center">
+        <div class="font-medium mb-1">Управление счетами</div>
+        <div class="text-sm text-slate-600">Пополнения, выводы</div>
+      </a>
+      <a href="/portfolios" class="block p-4 border rounded-lg hover:bg-slate-50 text-center">
+        <div class="font-medium mb-1">Портфели</div>
+        <div class="text-sm text-slate-600">Создание, редактирование</div>
+      </a>
+      <div class="block p-4 border rounded-lg bg-slate-50 text-center">
+        <div class="font-medium mb-1 text-slate-500">Торговля</div>
+        <div class="text-sm text-slate-400">Скоро</div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

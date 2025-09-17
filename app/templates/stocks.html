@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="mb-6">
+    <h1 class="text-2xl font-semibold mb-2">Акции</h1>
+    <p class="text-slate-600">Список российских акций с котировками MOEX</p>
+  </div>
+
+  <div class="bg-white rounded-xl border p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-lg font-semibold">Список акций</h2>
+      <div class="text-sm text-slate-600">~300 акций</div>
+    </div>
+    
+    <div class="text-center py-12 text-slate-500">
+      <div class="mb-4">
+        <svg class="mx-auto h-12 w-12 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+      </div>
+      <p class="text-lg font-medium mb-2">Загрузка акций</p>
+      <p class="text-sm">Список российских акций будет загружен из MOEX API</p>
+      {% if user %}
+        <div class="mt-4">
+          <a href="/dashboard" class="inline-block bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+            Вернуться в Dashboard
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

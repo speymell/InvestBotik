@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title or 'InvestBotik' }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="/static/favicon.ico">
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <header class="border-b bg-white">
+      <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="/" class="text-xl font-semibold">InvestBotik</a>
+        <nav class="space-x-4 text-sm">
+          <a href="/" class="hover:text-indigo-600">Главная</a>
+          <a href="/stocks" class="hover:text-indigo-600">Акции</a>
+          {% if user %}
+            <a href="/dashboard" class="hover:text-indigo-600">Dashboard</a>
+            <a href="/accounts" class="hover:text-indigo-600">Счета</a>
+            <a href="/portfolios" class="hover:text-indigo-600">Портфели</a>
+            <span class="text-slate-600">{{ user.first_name or user.username or 'Пользователь' }}</span>
+          {% else %}
+            <span class="text-slate-500">Войдите через Telegram</span>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-5xl mx-auto px-4 py-6">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    <footer class="border-t bg-white">
+      <div class="max-w-5xl mx-auto px-4 py-6 text-sm text-slate-600 flex items-center justify-between">
+        <span>Polygalov V. © {{ year }}</span>
+        <span class="opacity-75">Сервис для инвестиций</span>
+      </div>
+    </footer>
+  </body>
+</html>
